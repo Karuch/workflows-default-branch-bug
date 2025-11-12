@@ -1,0 +1,15 @@
+name: workflow-A-appear
+
+on:
+  push:
+    branches: [ "main", "dev", "staging" ]
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print branch name
+        run: echo "This push was on branch - ${{ github.ref_name }}"

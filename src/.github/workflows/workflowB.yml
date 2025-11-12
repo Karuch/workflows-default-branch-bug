@@ -1,0 +1,16 @@
+name: workflow-B-appear
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment
+        required: true
+        default: dev
+
+jobs:
+  echo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print selected environment
+        run: echo "Selected environment is - ${{ github.event.inputs.environment }}"
